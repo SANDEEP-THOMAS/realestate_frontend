@@ -14,7 +14,7 @@ function Home() {
 
   // console.log(allHomeProperty.images[0]);
 
-  const backendUrl = process.env.REACT_APP_SERVER_URL;
+  const backendUrl = import.meta.env.VITE_SERVER_URL;
 
   useEffect(() => {
     getHomeProperty();
@@ -72,7 +72,9 @@ function Home() {
                   <img
                     src={
                       item?.images?.[0]?.filename
-                        ? `${backendUrl}/Imguploads/${item.images[0].filename}`
+                        ? `${import.meta.env.VITE_SERVER_URL}/Imguploads/${
+                            item.images[0].filename
+                          }`
                         : "/default-placeholder.jpg"
                     }
                     alt="no image"

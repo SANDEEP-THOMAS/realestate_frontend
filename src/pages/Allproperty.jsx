@@ -24,7 +24,7 @@ function Allproperty() {
   console.log(allProperty);
   console.log(searchkey);
 
-  const backendUrl = process.env.REACT_APP_SERVER_URL;
+  const backendUrl = import.meta.env.VITE_SERVER_URL;
 
   useEffect(() => {
     if (sessionStorage.getItem("token")) {
@@ -71,7 +71,9 @@ function Allproperty() {
                     <img
                       src={
                         property?.images?.[0]?.filename
-                          ? `${backendUrl}/Imguploads/${property.images[0].filename}`
+                          ? `${import.meta.env.VITE_SERVER_URL}/Imguploads/${
+                              property.images[0].filename
+                            }`
                           : "/default-placeholder.jpg"
                       }
                       alt={property.title}

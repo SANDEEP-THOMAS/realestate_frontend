@@ -14,7 +14,7 @@ function Viewproperty() {
   };
   console.log(viewProperty);
 
-  const backendUrl = process.env.REACT_APP_SERVER_URL;
+  const backendUrl = import.meta.env.VITE_SERVER_URL;
 
   useEffect(() => {
     getViewPropertyDetails(id);
@@ -75,7 +75,9 @@ function Viewproperty() {
             key={index}
             src={
               img?.filename
-                ? `${backendUrl}/Imguploads/${img.filename}`
+                ? `${import.meta.env.VITE_SERVER_URL}/Imguploads/${
+                    img.filename
+                  }`
                 : "/default-placeholder.jpg"
             }
             alt={`Property Image ${index + 1}`}
