@@ -28,6 +28,8 @@ function Myproperties() {
     fetchMyProperties(); // refresh after delete
   };
 
+  const backendUrl = process.env.REACT_APP_SERVER_URL;
+
   useEffect(() => {
     fetchMyProperties();
   }, []);
@@ -39,7 +41,11 @@ function Myproperties() {
         {myProperties?.map((property) => (
           <div key={property._id} className="p-4 border rounded-lg shadow">
             <img
-              src={`http://localhost:4000/Imguploads/${property?.images?.[0]?.filename}`}
+              src={
+                property?.images?.[0]?.filename
+                  ? `${backendUrl}/Imguploads/${property.images[0].filename}`
+                  : "/default-placeholder.jpg"
+              }
               alt={property.title}
               className="h-48 w-full object-cover rounded"
             />

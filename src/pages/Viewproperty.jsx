@@ -14,6 +14,8 @@ function Viewproperty() {
   };
   console.log(viewProperty);
 
+  const backendUrl = process.env.REACT_APP_SERVER_URL;
+
   useEffect(() => {
     getViewPropertyDetails(id);
   }, []);
@@ -71,10 +73,14 @@ function Viewproperty() {
         {viewProperty?.images?.map((img, index) => (
           <img
             key={index}
-            src={`http://localhost:4000/Imguploads/${img?.filename}`}
+            src={
+              img?.filename
+                ? `${backendUrl}/Imguploads/${img.filename}`
+                : "/default-placeholder.jpg"
+            }
             alt={`Property Image ${index + 1}`}
             className={`w-full object-cover rounded-lg shadow 
-        ${index === 0 ? "col-span-2 h-96" : "h-48"}`}
+    ${index === 0 ? "col-span-2 h-96" : "h-48"}`}
           />
         ))}
       </div>

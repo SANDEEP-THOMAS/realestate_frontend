@@ -5,16 +5,16 @@ import { Link } from "react-router-dom";
 
 function Home() {
   const [allHomeProperty, setallHomeProperty] = useState([]);
- 
 
   const getHomeProperty = async () => {
     const result = await homePropertyApi();
     setallHomeProperty(result.data);
   };
   console.log(allHomeProperty);
-  
-  
+
   // console.log(allHomeProperty.images[0]);
+
+  const backendUrl = process.env.REACT_APP_SERVER_URL;
 
   useEffect(() => {
     getHomeProperty();
@@ -70,7 +70,11 @@ function Home() {
               return (
                 <div key={index} className="">
                   <img
-                    src={`http://localhost:4000/Imguploads/${item?.images?.[0]?.filename}`}
+                    src={
+                      item?.images?.[0]?.filename
+                        ? `${backendUrl}/Imguploads/${item.images[0].filename}`
+                        : "/default-placeholder.jpg"
+                    }
                     alt="no image"
                     className="w-full"
                   />
